@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Pediatric and Neonatal Resuscitation: Recognition of the Sick Child</title>
+<style>
+*, *::before, *::after { box-sizing: border-box; }
+html { font-size: 62.5%; height:100%; max-width:100vw; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+body { margin:0; height:100%; background:#ffffff; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size:1.8rem; line-height:1.8; color:#111; overflow:hidden; position:relative; }
+.background-dots { position:fixed; top:0; right:0; width:60%; opacity:0.15; pointer-events:none; z-index:0; }
+.rise-shell { height:100%; display:flex; flex-direction:column; position:relative; z-index:1; }
+.rise-shell__header { padding:1.8rem 3rem; background:#fff; border-bottom:1px solid #ececec; display:flex; align-items:center; justify-content:space-between; gap:2rem; }
+.rise-shell__title { font-size:2.2rem; font-weight:700; line-height:1.2; }
+.rise-shell__body { flex:1; overflow-y:auto; padding:5rem 0; }
+.rise-page { width:100%; max-width:104rem; margin:0 auto; padding:0 3.2rem; }
+:root { --space-sm:2.2rem; --space-lg:5rem; --space-xl:7rem; --blue:#007CFF; --green:#0b6b3a; --line:#dde4ee; }
+.rise-block { margin-block:var(--space-xl); padding:var(--space-lg); background:#fff; border-radius:.8rem; }
+.rise-block.alt { background:#f7f9fb; box-shadow:0 .4rem 1.6rem rgba(0,0,0,.04); }
+.rise-block.tint { background:#f4f9ff; box-shadow:0 .4rem 1.6rem rgba(0,0,0,.04); }
+.rise-block h1 { font-size:4rem; line-height:1.12; margin:0 0 var(--space-sm); }
+.rise-block h2 { font-size:2.8rem; margin:0 0 var(--space-sm); line-height:1.25; }
+.rise-block h3 { font-size:2rem; margin:0 0 1rem; line-height:1.35; }
+.rise-block h4 { font-size:1.8rem; margin:0 0 .6rem; line-height:1.35; }
+.rise-block p { margin:0 0 var(--space-sm); }
+.rise-block ul { margin:0 0 var(--space-sm); padding-left:2.4rem; }
+.rise-block li { margin:.6rem 0; }
+.cover-screen { position:fixed; inset:0; background:#fff; z-index:5000; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; padding:2rem; transition:opacity .35s ease, visibility .35s ease; }
+.cover-screen.hidden { opacity:0; visibility:hidden; }
+.cover-title { font-size:3.6rem; line-height:1.15; font-weight:750; margin-bottom:3rem; max-width:78rem; }
+.cover-btn { padding:1.2rem 2.4rem; font-size:1.8rem; border-radius:.6rem; border:0; background:var(--blue); color:#fff; cursor:pointer; font-weight:700; transition:background .2s ease; }
+.cover-btn:hover { background:#0066d1; }
+.hero { border-top:.8rem solid var(--blue); background:linear-gradient(180deg,#fff,#f7fbff); }
+.callout { border-left:.6rem solid var(--blue); padding:1.8rem 2.2rem; background:#f4f9ff; border-radius:.4rem; margin:var(--space-sm) 0; font-weight:650; }
+.callout2 { text-align:center; font-size:2.3rem; line-height:1.6; color:#1a1a1a; max-width:76rem; margin:3.6rem auto; padding:2rem 1rem; position:relative; }
+.callout2::before { content:""; width:6rem; height:.3rem; background:var(--green); border-radius:1rem; display:block; margin:0 auto 2rem; }
+.circle-list { padding-left:0 !important; list-style:none; margin-top:2rem; display:grid; gap:1.2rem; }
+.circle-list li { display:flex; align-items:center; margin:0; }
+.circle-num { width:3.2rem; height:3.2rem; border-radius:50%; background:var(--blue); display:flex; align-items:center; justify-content:center; color:#fff; font-weight:700; margin-right:1rem; flex:0 0 auto; }
+.split { display:grid; grid-template-columns:minmax(0,1fr) minmax(28rem,.8fr); gap:3rem; align-items:start; }
+.panel { border:1px solid var(--line); border-radius:.8rem; padding:2.2rem; background:#fff; }
+.panel.green { border-left:.5rem solid var(--green); }
+.grid-2, .grid-3, .grid-4 { display:grid; gap:1.8rem; margin-top:2rem; }
+.grid-2 { grid-template-columns:repeat(2,minmax(0,1fr)); }
+.grid-3 { grid-template-columns:repeat(3,minmax(0,1fr)); }
+.grid-4 { grid-template-columns:repeat(4,minmax(0,1fr)); }
+.mini-card { border:1px solid var(--line); border-radius:.8rem; padding:2rem; background:#fff; min-height:100%; }
+.mini-card h3, .mini-card h4 { color:#0d3155; }
+.reveal-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(23rem,1fr)); gap:1.6rem; margin-top:2rem; }
+.reveal-card { border:1px solid var(--line); border-radius:.8rem; background:#fff; overflow:hidden; }
+.reveal-btn { width:100%; border:0; background:#eef6ff; color:#10243a; padding:1.6rem; font-size:1.8rem; font-weight:700; text-align:left; cursor:pointer; }
+.reveal-content { display:none; padding:1.8rem; }
+.reveal-card.open .reveal-content { display:block; }
+.accordion { border:1px solid #d9e1ea; border-radius:.8rem; overflow:hidden; background:#fff; }
+.accordion-item + .accordion-item { border-top:1px solid #d9e1ea; }
+.accordion-header { background:#f7f9fb; padding:1.6rem 1.8rem; cursor:pointer; font-size:1.8rem; font-weight:700; }
+.accordion-content { display:none; padding:1.8rem; background:#fff; }
+.accordion-item.open .accordion-content { display:block; }
+.rise-tabs { display:flex; flex-wrap:wrap; gap:1rem; margin-top:1.6rem; }
+.tab-btn { padding:.9rem 1.5rem; border-radius:.7rem; border:1px solid #cbd7e5; background:#fff; cursor:pointer; font-size:1.6rem; font-weight:650; }
+.tab-btn.active { background:#eaf4ff; border-color:#7dbaff; color:#07315b; }
+.tab-content { display:none; margin-top:1.8rem; }
+.tab-content.active { display:block; }
+.card-sequence { position:relative; margin:3rem auto; width:100%; max-width:82rem; }
+.card-sequence::before { content:""; position:absolute; left:2rem; top:0; width:2px; height:100%; background:#d9e1ea; z-index:0; }
+.sequence-card { position:relative; background:#fff; border-radius:.8rem; padding:2.2rem 2.6rem; margin:2.4rem 0 2.4rem 4rem; box-shadow:0 4px 18px rgba(0,0,0,.07); border-left:.4rem solid var(--green); z-index:2; }
+.sequence-date { color:var(--green); font-weight:800; font-size:1.6rem; margin-bottom:.6rem; }
+.choice-block { display:grid; grid-template-columns:28rem 1fr; gap:2rem; align-items:start; }
+.choice-menu { display:grid; gap:1rem; }
+.choice-btn { border:1px solid #cbd7e5; background:#fff; text-align:left; padding:1.4rem 1.6rem; border-radius:.7rem; font-size:1.65rem; font-weight:700; cursor:pointer; }
+.choice-btn.active { border-color:var(--blue); background:#eaf4ff; }
+.choice-panel { display:none; }
+.choice-panel.active { display:block; }
+.comparison { display:grid; grid-template-columns:1fr 1fr; gap:1.8rem; margin-top:2rem; }
+.comparison .panel:first-child { border-top:.5rem solid #7a8a9a; }
+.comparison .panel:last-child { border-top:.5rem solid var(--green); }
+.section-divider { text-align:center; background:#fff; border-top:.6rem solid var(--green); box-shadow:0 .4rem 1.6rem rgba(0,0,0,.04); }
+.section-divider h2 { margin-bottom:0; }
+@media (max-width:850px) {
+  .rise-shell__header { align-items:flex-start; flex-direction:column; }
+  .split, .grid-2, .grid-3, .grid-4, .choice-block, .comparison { grid-template-columns:1fr; }
+  .rise-block { padding:3rem 2rem; margin-block:4rem; }
+  .rise-page { padding:0 1.8rem; }
+}
+</style>
+</head>
+<body>
+<svg class="background-dots" viewBox="0 0 800 600">
+  <defs>
+    <pattern id="dots1" x="0" y="0" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="3" r="3" fill="#007CFF"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="600" fill="url(#dots1)" />
+</svg>
+
+<div class="cover-screen" id="cover">
+  <div class="cover-title">Pediatric and Neonatal Resuscitation: Recognition of the Sick Child</div>
+  <button class="cover-btn" id="coverBegin">Begin</button>
+</div>
+
+<div class="rise-shell">
+<header class="rise-shell__header">
+  <div class="rise-shell__title">Pediatric and Neonatal Resuscitation: Recognition of the Sick Child</div>
+</header>
+<main class="rise-shell__body">
+<div class="rise-page">
+
+<section class="rise-block hero">
+  <h1>Pediatric and Neonatal Resuscitation: Recognition of the Sick Child</h1>
+  <h2>Lecture Overview</h2>
+  <p>Pediatric emergencies present unique challenges to emergency clinicians. Unlike adults, children often maintain normal blood pressure until late in the course of shock or respiratory failure. Consequently, early recognition of deterioration requires careful assessment of appearance, work of breathing, mental status, and perfusion.</p>
+  <p>Respiratory failure remains the most common cause of pediatric cardiac arrest. Emergency clinicians must identify subtle signs of instability, intervene early, and continuously reassess response to treatment.</p>
+  <div class="callout">This week's lecture focuses on pediatric assessment, recognition of respiratory failure and shock, neonatal emergencies, pediatric airway management, vascular access, and principles of pediatric resuscitation.</div>
+</section>
+
+<section class="rise-block alt">
+  <h2>Pediatric Physiology and Why Children Are Different</h2>
+  <div class="split">
+    <div>
+      <h3>Overview</h3>
+      <p>Children are not simply small adults.</p>
+      <p>Anatomic and physiologic differences influence assessment, resuscitation, and procedural management.</p>
+    </div>
+    <div class="panel green">
+      <h3>Clinical Pearl</h3>
+      <p>Bradycardia in a critically ill child should be considered impending cardiovascular collapse until proven otherwise.</p>
+    </div>
+  </div>
+  <div class="reveal-grid">
+    <div class="reveal-card">
+      <button class="reveal-btn" type="button">Airway Differences</button>
+      <div class="reveal-content">
+        <p>Children possess:</p>
+        <ul>
+          <li>Larger tongue relative to oral cavity</li>
+          <li>Larger occiput</li>
+          <li>Smaller airway diameter</li>
+          <li>More anterior larynx</li>
+          <li>Increased oxygen consumption</li>
+        </ul>
+        <p>These characteristics increase the risk of airway obstruction and rapid desaturation.</p>
+      </div>
+    </div>
+    <div class="reveal-card">
+      <button class="reveal-btn" type="button">Cardiovascular Differences</button>
+      <div class="reveal-content">
+        <p>Children maintain cardiac output primarily through heart rate.</p>
+        <p>Unlike adults:</p>
+        <ul>
+          <li>Stroke volume is relatively fixed</li>
+          <li>Tachycardia is often the earliest sign of shock</li>
+          <li>Bradycardia is frequently a pre-arrest finding</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="rise-block tint">
+  <h2>Pediatric Assessment Triangle (PAT)</h2>
+  <h3>Overview</h3>
+  <p>The Pediatric Assessment Triangle provides a rapid visual assessment without requiring equipment.</p>
+  <div class="rise-tabs">
+    <button class="tab-btn active" type="button" data-group="pat-tabs" data-target="pat-appearance">Appearance</button>
+    <button class="tab-btn" type="button" data-group="pat-tabs" data-target="pat-breathing">Work of Breathing</button>
+    <button class="tab-btn" type="button" data-group="pat-tabs" data-target="pat-circulation">Circulation to Skin</button>
+  </div>
+  <div class="tab-content active" data-group="pat-tabs" id="pat-appearance">
+    <div class="panel">
+      <p>Evaluate:</p>
+      <ul>
+        <li>Tone</li>
+        <li>Interactiveness</li>
+        <li>Consolability</li>
+        <li>Gaze</li>
+        <li>Speech or cry</li>
+      </ul>
+      <p>Abnormal appearance is often the earliest indicator of serious illness.</p>
+    </div>
+  </div>
+  <div class="tab-content" data-group="pat-tabs" id="pat-breathing">
+    <div class="panel">
+      <p>Evaluate:</p>
+      <ul>
+        <li>Retractions</li>
+        <li>Nasal flaring</li>
+        <li>Grunting</li>
+        <li>Stridor</li>
+        <li>Wheezing</li>
+      </ul>
+    </div>
+  </div>
+  <div class="tab-content" data-group="pat-tabs" id="pat-circulation">
+    <div class="panel">
+      <p>Evaluate:</p>
+      <ul>
+        <li>Pallor</li>
+        <li>Mottling</li>
+        <li>Cyanosis</li>
+      </ul>
+    </div>
+  </div>
+  <div class="callout">
+    <h3>Clinical Pearl</h3>
+    <p>The Pediatric Assessment Triangle often identifies critical illness before abnormalities appear on monitors.</p>
+  </div>
+</section>
+
+<section class="rise-block">
+  <h2>Recognition of Pediatric Respiratory Failure</h2>
+  <div class="comparison">
+    <div class="panel">
+      <h3>Respiratory Distress</h3>
+      <p>Findings include:</p>
+      <ul>
+        <li>Tachypnea</li>
+        <li>Retractions</li>
+        <li>Nasal flaring</li>
+        <li>Increased work of breathing</li>
+        <li>Normal mental status</li>
+      </ul>
+      <p>The child is compensating.</p>
+    </div>
+    <div class="panel">
+      <h3>Respiratory Failure</h3>
+      <p>Findings include:</p>
+      <ul>
+        <li>Altered mental status</li>
+        <li>Fatigue</li>
+        <li>Cyanosis</li>
+        <li>Poor respiratory effort</li>
+        <li>Rising ETCO₂</li>
+        <li>Decreasing respiratory rate despite worsening illness</li>
+      </ul>
+      <p>The child is no longer compensating.</p>
+    </div>
+  </div>
+  <div class="callout">
+    <h3>Clinical Pearl</h3>
+    <p>A child who becomes quieter during severe respiratory distress may be deteriorating rather than improving.</p>
+  </div>
+</section>
+
+<section class="rise-block alt">
+  <h2>Pediatric Shock</h2>
+  <h3>Overview</h3>
+  <p>Shock represents inadequate tissue perfusion and oxygen delivery.</p>
+  <p>Children may compensate for prolonged periods before experiencing sudden decompensation.</p>
+  <div class="choice-block">
+    <div class="choice-menu">
+      <button class="choice-btn active" type="button" data-choice-group="shock" data-choice-target="shock-hypovolemic">Hypovolemic Shock</button>
+      <button class="choice-btn" type="button" data-choice-group="shock" data-choice-target="shock-septic">Septic Shock</button>
+      <button class="choice-btn" type="button" data-choice-group="shock" data-choice-target="shock-cardiogenic">Cardiogenic Shock</button>
+    </div>
+    <div>
+      <div class="choice-panel active panel" id="shock-hypovolemic" data-choice-group="shock">
+        <p>Most common pediatric shock state.</p>
+        <p>Causes include:</p>
+        <ul>
+          <li>Vomiting</li>
+          <li>Diarrhea</li>
+          <li>Dehydration</li>
+          <li>Hemorrhage</li>
+        </ul>
+      </div>
+      <div class="choice-panel panel" id="shock-septic" data-choice-group="shock">
+        <p>Common findings:</p>
+        <ul>
+          <li>Fever or hypothermia</li>
+          <li>Tachycardia</li>
+          <li>Delayed capillary refill</li>
+          <li>Altered mental status</li>
+          <li>Poor perfusion</li>
+        </ul>
+        <div class="grid-2">
+          <div class="mini-card">
+            <h4>Early Septic Shock</h4>
+            <ul>
+              <li>Bounding pulses</li>
+              <li>Warm extremities</li>
+              <li>Wide pulse pressure</li>
+            </ul>
+          </div>
+          <div class="mini-card">
+            <h4>Late Septic Shock</h4>
+            <ul>
+              <li>Weak pulses</li>
+              <li>Hypotension</li>
+              <li>Altered mental status</li>
+              <li>Multi-organ dysfunction</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="choice-panel panel" id="shock-cardiogenic" data-choice-group="shock">
+        <p>Potential causes:</p>
+        <ul>
+          <li>Congenital heart disease</li>
+          <li>Myocarditis</li>
+          <li>Dysrhythmias</li>
+        </ul>
+        <p>Clinical findings:</p>
+        <ul>
+          <li>Tachycardia</li>
+          <li>Hepatomegaly</li>
+          <li>Pulmonary edema</li>
+          <li>Poor perfusion</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="rise-block tint">
+  <h2>Compensated versus Decompensated Shock</h2>
+  <div class="comparison">
+    <div class="panel">
+      <h3>Compensated Shock</h3>
+      <p>Findings:</p>
+      <ul>
+        <li>Tachycardia</li>
+        <li>Delayed capillary refill</li>
+        <li>Cool extremities</li>
+        <li>Altered appearance</li>
+        <li>Normal blood pressure</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h3>Decompensated Shock</h3>
+      <p>Findings:</p>
+      <ul>
+        <li>Hypotension</li>
+        <li>Weak pulses</li>
+        <li>Altered mental status</li>
+        <li>Progressive organ dysfunction</li>
+      </ul>
+    </div>
+  </div>
+  <div class="callout">
+    <h3>Clinical Pearl</h3>
+    <p>Hypotension is a late and ominous finding in pediatric shock.</p>
+  </div>
+</section>
+
+<section class="rise-block">
+  <h2>Neonatal Emergencies</h2>
+  <div class="accordion">
+    <div class="accordion-item">
+      <div class="accordion-header">Neonatal Sepsis</div>
+      <div class="accordion-content">
+        <p>Presentation may be subtle.</p>
+        <p>Common findings include:</p>
+        <ul>
+          <li>Poor feeding</li>
+          <li>Temperature instability</li>
+          <li>Lethargy</li>
+          <li>Respiratory distress</li>
+          <li>Apnea</li>
+        </ul>
+        <div class="callout">
+          <h3>Clinical Pearl</h3>
+          <p>Any ill-appearing neonate should be presumed septic until proven otherwise.</p>
+        </div>
+      </div>
+    </div>
+    <div class="accordion-item">
+      <div class="accordion-header">Critical Congenital Heart Disease</div>
+      <div class="accordion-content">
+        <p>Presentation may include:</p>
+        <ul>
+          <li>Cyanosis</li>
+          <li>Poor feeding</li>
+          <li>Weak femoral pulses</li>
+          <li>Shock-like physiology</li>
+        </ul>
+        <p>May initially mimic sepsis.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="rise-block alt">
+  <h2>Pediatric Airway Management</h2>
+  <div class="rise-tabs">
+    <button class="tab-btn active" type="button" data-group="airway-tabs" data-target="airway-indications">Indications for Intubation</button>
+    <button class="tab-btn" type="button" data-group="airway-tabs" data-target="airway-preparation">Preparation</button>
+    <button class="tab-btn" type="button" data-group="airway-tabs" data-target="airway-confirmation">Confirmation of Placement</button>
+  </div>
+  <div class="tab-content active" data-group="airway-tabs" id="airway-indications">
+    <div class="panel">
+      <ul>
+        <li>Respiratory failure</li>
+        <li>Airway protection</li>
+        <li>Severe neurologic impairment</li>
+        <li>Refractory hypoxemia</li>
+      </ul>
+    </div>
+  </div>
+  <div class="tab-content" data-group="airway-tabs" id="airway-preparation">
+    <div class="panel">
+      <p>Always prepare:</p>
+      <ul>
+        <li>Age-appropriate equipment</li>
+        <li>Backup airway devices</li>
+        <li>Bag-valve-mask</li>
+        <li>Suction</li>
+        <li>Difficult airway plan</li>
+      </ul>
+    </div>
+  </div>
+  <div class="tab-content" data-group="airway-tabs" id="airway-confirmation">
+    <div class="panel">
+      <p>Reliable confirmation includes:</p>
+      <ul>
+        <li>Continuous waveform capnography</li>
+        <li>Bilateral breath sounds</li>
+        <li>Symmetric chest rise</li>
+        <li>Improvement in oxygenation</li>
+      </ul>
+      <div class="callout">
+        <h3>Clinical Pearl</h3>
+        <p>Continuous waveform capnography remains the preferred method for confirming endotracheal tube placement.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="rise-block tint">
+  <h2>Pediatric Vascular Access</h2>
+  <div class="comparison">
+    <div class="panel">
+      <h3>Peripheral Intravenous Access</h3>
+      <p>Preferred when rapidly obtainable.</p>
+    </div>
+    <div class="panel">
+      <h3>Intraosseous Access</h3>
+      <p>Indications include:</p>
+      <ul>
+        <li>Cardiac arrest</li>
+        <li>Shock</li>
+        <li>Failed IV attempts</li>
+        <li>Time-sensitive resuscitation</li>
+      </ul>
+    </div>
+  </div>
+  <div class="callout">
+    <h3>Clinical Pearl</h3>
+    <p>Delayed vascular access delays resuscitation.</p>
+  </div>
+</section>
+
+<section class="rise-block">
+  <h2>Pediatric Resuscitation Priorities</h2>
+  <div class="card-sequence">
+    <div class="sequence-card"><div class="sequence-date">1. Airway</div></div>
+    <div class="sequence-card"><div class="sequence-date">2. Breathing</div></div>
+    <div class="sequence-card"><div class="sequence-date">3. Circulation</div></div>
+    <div class="sequence-card"><div class="sequence-date">4. Glucose</div></div>
+    <div class="sequence-card"><div class="sequence-date">5. Temperature</div></div>
+    <div class="sequence-card"><div class="sequence-date">6. Reassessment</div></div>
+  </div>
+</section>
+
+<section class="rise-block alt">
+  <h2>Continuous Reassessment</h2>
+  <p>Following every intervention evaluate:</p>
+  <div class="grid-4">
+    <div class="mini-card"><p>Mental status</p></div>
+    <div class="mini-card"><p>Respiratory effort</p></div>
+    <div class="mini-card"><p>Heart rate</p></div>
+    <div class="mini-card"><p>Blood pressure</p></div>
+    <div class="mini-card"><p>Oxygen saturation</p></div>
+    <div class="mini-card"><p>Capillary refill</p></div>
+    <div class="mini-card"><p>Response to treatment</p></div>
+  </div>
+  <div class="callout">
+    <h3>Key Principle</h3>
+    <p>Successful resuscitation is measured by improvement in physiology, not simply completion of interventions.</p>
+  </div>
+</section>
+
+<section class="rise-block tint">
+  <h2>Key Takeaways</h2>
+  <p>Students should understand:</p>
+  <ul class="circle-list">
+    <li><div class="circle-num">1</div><span>Pediatric Assessment Triangle</span></li>
+    <li><div class="circle-num">2</div><span>Recognition of respiratory distress versus respiratory failure</span></li>
+    <li><div class="circle-num">3</div><span>Recognition of compensated versus decompensated shock</span></li>
+    <li><div class="circle-num">4</div><span>Pediatric septic shock management</span></li>
+    <li><div class="circle-num">5</div><span>Neonatal sepsis evaluation</span></li>
+    <li><div class="circle-num">6</div><span>Pediatric airway management principles</span></li>
+    <li><div class="circle-num">7</div><span>Intraosseous access indications</span></li>
+    <li><div class="circle-num">8</div><span>Continuous reassessment during pediatric resuscitation</span></li>
+  </ul>
+</section>
+
+</div>
+</main>
+</div>
+
+<script>
+document.getElementById('coverBegin').addEventListener('click', () => {
+  document.getElementById('cover').classList.add('hidden');
+});
+
+document.querySelectorAll('.accordion-header').forEach(header => {
+  header.addEventListener('click', () => {
+    header.parentElement.classList.toggle('open');
+  });
+});
+
+document.querySelectorAll('.reveal-btn').forEach(button => {
+  button.addEventListener('click', () => {
+    button.parentElement.classList.toggle('open');
+  });
+});
+
+function changeTab(event) {
+  const btn = event.currentTarget;
+  const group = btn.dataset.group;
+  const targetId = btn.dataset.target;
+  const block = btn.closest('.rise-block') || document;
+  block.querySelectorAll('.tab-btn[data-group="' + group + '"]').forEach(item => item.classList.remove('active'));
+  block.querySelectorAll('.tab-content[data-group="' + group + '"]').forEach(item => item.classList.remove('active'));
+  btn.classList.add('active');
+  const target = block.querySelector('#' + targetId);
+  if (target) target.classList.add('active');
+}
+
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', changeTab);
+});
+
+document.querySelectorAll('.choice-btn').forEach(button => {
+  button.addEventListener('click', () => {
+    const group = button.dataset.choiceGroup;
+    const targetId = button.dataset.choiceTarget;
+    const block = button.closest('.choice-block');
+    block.querySelectorAll('.choice-btn[data-choice-group="' + group + '"]').forEach(item => item.classList.remove('active'));
+    block.querySelectorAll('.choice-panel[data-choice-group="' + group + '"]').forEach(item => item.classList.remove('active'));
+    button.classList.add('active');
+    const target = block.querySelector('#' + targetId);
+    if (target) target.classList.add('active');
+  });
+});
+</script>
+</body>
+</html>
