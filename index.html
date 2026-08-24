@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Pediatric and Neonatal Resuscitation: Recognition of the Sick Child</title>
+<title>Week 4 — Pediatric and Neonatal Resuscitation</title>
 <style>
 *, *::before, *::after { box-sizing: border-box; }
 html { font-size: 62.5%; height:100%; max-width:100vw; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
@@ -12,6 +12,7 @@ body { margin:0; height:100%; background:#ffffff; font-family: system-ui, -apple
 .rise-shell { height:100%; display:flex; flex-direction:column; position:relative; z-index:1; }
 .rise-shell__header { padding:1.8rem 3rem; background:#fff; border-bottom:1px solid #ececec; display:flex; align-items:center; justify-content:space-between; gap:2rem; }
 .rise-shell__title { font-size:2.2rem; font-weight:700; line-height:1.2; }
+.rise-shell__meta { font-size:1.5rem; color:#555; white-space:nowrap; }
 .rise-shell__body { flex:1; overflow-y:auto; padding:5rem 0; }
 .rise-page { width:100%; max-width:104rem; margin:0 auto; padding:0 3.2rem; }
 :root { --space-sm:2.2rem; --space-lg:5rem; --space-xl:7rem; --blue:#007CFF; --green:#0b6b3a; --line:#dde4ee; }
@@ -32,8 +33,6 @@ body { margin:0; height:100%; background:#ffffff; font-family: system-ui, -apple
 .cover-btn:hover { background:#0066d1; }
 .hero { border-top:.8rem solid var(--blue); background:linear-gradient(180deg,#fff,#f7fbff); }
 .callout { border-left:.6rem solid var(--blue); padding:1.8rem 2.2rem; background:#f4f9ff; border-radius:.4rem; margin:var(--space-sm) 0; font-weight:650; }
-.callout2 { text-align:center; font-size:2.3rem; line-height:1.6; color:#1a1a1a; max-width:76rem; margin:3.6rem auto; padding:2rem 1rem; position:relative; }
-.callout2::before { content:""; width:6rem; height:.3rem; background:var(--green); border-radius:1rem; display:block; margin:0 auto 2rem; }
 .circle-list { padding-left:0 !important; list-style:none; margin-top:2rem; display:grid; gap:1.2rem; }
 .circle-list li { display:flex; align-items:center; margin:0; }
 .circle-num { width:3.2rem; height:3.2rem; border-radius:50%; background:var(--blue); display:flex; align-items:center; justify-content:center; color:#fff; font-weight:700; margin-right:1rem; flex:0 0 auto; }
@@ -46,11 +45,6 @@ body { margin:0; height:100%; background:#ffffff; font-family: system-ui, -apple
 .grid-4 { grid-template-columns:repeat(4,minmax(0,1fr)); }
 .mini-card { border:1px solid var(--line); border-radius:.8rem; padding:2rem; background:#fff; min-height:100%; }
 .mini-card h3, .mini-card h4 { color:#0d3155; }
-.reveal-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(23rem,1fr)); gap:1.6rem; margin-top:2rem; }
-.reveal-card { border:1px solid var(--line); border-radius:.8rem; background:#fff; overflow:hidden; }
-.reveal-btn { width:100%; border:0; background:#eef6ff; color:#10243a; padding:1.6rem; font-size:1.8rem; font-weight:700; text-align:left; cursor:pointer; }
-.reveal-content { display:none; padding:1.8rem; }
-.reveal-card.open .reveal-content { display:block; }
 .accordion { border:1px solid #d9e1ea; border-radius:.8rem; overflow:hidden; background:#fff; }
 .accordion-item + .accordion-item { border-top:1px solid #d9e1ea; }
 .accordion-header { background:#f7f9fb; padding:1.6rem 1.8rem; cursor:pointer; font-size:1.8rem; font-weight:700; }
@@ -61,10 +55,6 @@ body { margin:0; height:100%; background:#ffffff; font-family: system-ui, -apple
 .tab-btn.active { background:#eaf4ff; border-color:#7dbaff; color:#07315b; }
 .tab-content { display:none; margin-top:1.8rem; }
 .tab-content.active { display:block; }
-.card-sequence { position:relative; margin:3rem auto; width:100%; max-width:82rem; }
-.card-sequence::before { content:""; position:absolute; left:2rem; top:0; width:2px; height:100%; background:#d9e1ea; z-index:0; }
-.sequence-card { position:relative; background:#fff; border-radius:.8rem; padding:2.2rem 2.6rem; margin:2.4rem 0 2.4rem 4rem; box-shadow:0 4px 18px rgba(0,0,0,.07); border-left:.4rem solid var(--green); z-index:2; }
-.sequence-date { color:var(--green); font-weight:800; font-size:1.6rem; margin-bottom:.6rem; }
 .choice-block { display:grid; grid-template-columns:28rem 1fr; gap:2rem; align-items:start; }
 .choice-menu { display:grid; gap:1rem; }
 .choice-btn { border:1px solid #cbd7e5; background:#fff; text-align:left; padding:1.4rem 1.6rem; border-radius:.7rem; font-size:1.65rem; font-weight:700; cursor:pointer; }
@@ -74,8 +64,12 @@ body { margin:0; height:100%; background:#ffffff; font-family: system-ui, -apple
 .comparison { display:grid; grid-template-columns:1fr 1fr; gap:1.8rem; margin-top:2rem; }
 .comparison .panel:first-child { border-top:.5rem solid #7a8a9a; }
 .comparison .panel:last-child { border-top:.5rem solid var(--green); }
-.section-divider { text-align:center; background:#fff; border-top:.6rem solid var(--green); box-shadow:0 .4rem 1.6rem rgba(0,0,0,.04); }
-.section-divider h2 { margin-bottom:0; }
+.media-frame { width:100%; aspect-ratio:4 / 3; border:0; border-radius:.8rem; background:#f1f5f9; box-shadow:0 .4rem 1.6rem rgba(0,0,0,.05); margin:2rem 0; }
+.table-wrap { overflow-x:auto; margin-top:2rem; border:1px solid var(--line); border-radius:.8rem; background:#fff; }
+.comparison-table { width:100%; border-collapse:collapse; min-width:72rem; }
+.comparison-table th, .comparison-table td { padding:1.4rem 1.6rem; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; }
+.comparison-table th { background:#eef6ff; color:#10243a; font-weight:800; }
+.comparison-table tr:last-child td { border-bottom:0; }
 @media (max-width:850px) {
   .rise-shell__header { align-items:flex-start; flex-direction:column; }
   .split, .grid-2, .grid-3, .grid-4, .choice-block, .comparison { grid-template-columns:1fr; }
@@ -95,403 +89,259 @@ body { margin:0; height:100%; background:#ffffff; font-family: system-ui, -apple
 </svg>
 
 <div class="cover-screen" id="cover">
-  <div class="cover-title">Pediatric and Neonatal Resuscitation: Recognition of the Sick Child</div>
+  <div class="cover-title">Week 4 — Pediatric and Neonatal Resuscitation</div>
   <button class="cover-btn" id="coverBegin">Begin</button>
 </div>
 
 <div class="rise-shell">
 <header class="rise-shell__header">
-  <div class="rise-shell__title">Pediatric and Neonatal Resuscitation: Recognition of the Sick Child</div>
+  <div class="rise-shell__title">EMERGENCY MEDICINE I  |  WEEK 4</div>
+  <div class="rise-shell__meta">Recognition of the Sick Child • Resuscitation • Airway • Shock • Vascular Access</div>
 </header>
 <main class="rise-shell__body">
 <div class="rise-page">
 
 <section class="rise-block hero">
-  <h1>Pediatric and Neonatal Resuscitation: Recognition of the Sick Child</h1>
-  <h2>Lecture Overview</h2>
-  <p>Pediatric emergencies present unique challenges to emergency clinicians. Unlike adults, children often maintain normal blood pressure until late in the course of shock or respiratory failure. Consequently, early recognition of deterioration requires careful assessment of appearance, work of breathing, mental status, and perfusion.</p>
-  <p>Respiratory failure remains the most common cause of pediatric cardiac arrest. Emergency clinicians must identify subtle signs of instability, intervene early, and continuously reassess response to treatment.</p>
-  <div class="callout">This week's lecture focuses on pediatric assessment, recognition of respiratory failure and shock, neonatal emergencies, pediatric airway management, vascular access, and principles of pediatric resuscitation.</div>
+  <h1>EMERGENCY MEDICINE I</h1>
+  <h2>Week 4 — Pediatric and Neonatal Resuscitation</h2>
+  <p>Recognition of the Sick Child • Resuscitation • Airway • Shock • Vascular Access</p>
 </section>
 
 <section class="rise-block alt">
-  <h2>Pediatric Physiology and Why Children Are Different</h2>
-  <div class="split">
-    <div>
-      <h3>Overview</h3>
-      <p>Children are not simply small adults.</p>
-      <p>Anatomic and physiologic differences influence assessment, resuscitation, and procedural management.</p>
-    </div>
-    <div class="panel green">
-      <h3>Clinical Pearl</h3>
-      <p>Bradycardia in a critically ill child should be considered impending cardiovascular collapse until proven otherwise.</p>
-    </div>
-  </div>
-  <div class="reveal-grid">
-    <div class="reveal-card">
-      <button class="reveal-btn" type="button">Airway Differences</button>
-      <div class="reveal-content">
-        <p>Children possess:</p>
-        <ul>
-          <li>Larger tongue relative to oral cavity</li>
-          <li>Larger occiput</li>
-          <li>Smaller airway diameter</li>
-          <li>More anterior larynx</li>
-          <li>Increased oxygen consumption</li>
-        </ul>
-        <p>These characteristics increase the risk of airway obstruction and rapid desaturation.</p>
-      </div>
-    </div>
-    <div class="reveal-card">
-      <button class="reveal-btn" type="button">Cardiovascular Differences</button>
-      <div class="reveal-content">
-        <p>Children maintain cardiac output primarily through heart rate.</p>
-        <p>Unlike adults:</p>
-        <ul>
-          <li>Stroke volume is relatively fixed</li>
-          <li>Tachycardia is often the earliest sign of shock</li>
-          <li>Bradycardia is frequently a pre-arrest finding</li>
-        </ul>
-      </div>
-    </div>
-  </div>
+  <h2>Weekly Overview</h2>
+  <p>This week focuses on the recognition and management of critically ill neonates and pediatric patients in emergency medicine. Students will examine pediatric assessment, neonatal resuscitation, pediatric airway management, respiratory failure, shock, and vascular access techniques in infants and children. Emphasis is placed on early recognition of deterioration, age-specific physiologic considerations, pediatric airway stabilization, and evidence-based resuscitation strategies during high-acuity pediatric emergencies.</p>
+  <h2>Faculty Lecture</h2>
+  <h3>Pediatric and Neonatal Resuscitation: Recognition of the Sick Child</h3>
+  <p>Pediatric emergencies present unique challenges to emergency clinicians. Unlike adults, children often maintain normal blood pressure until late in the course of shock or respiratory failure. Consequently, early recognition of deterioration requires careful assessment of appearance, work of breathing, mental status, and perfusion.</p>
+  <p>Respiratory failure remains the most common cause of pediatric cardiac arrest. Emergency clinicians must identify subtle signs of instability, intervene early, and continuously reassess response to treatment. This lecture focuses on pediatric assessment, recognition of respiratory failure and shock, neonatal emergencies, pediatric airway management, vascular access, and principles of pediatric resuscitation.</p>
 </section>
 
 <section class="rise-block tint">
-  <h2>Pediatric Assessment Triangle (PAT)</h2>
-  <h3>Overview</h3>
-  <p>The Pediatric Assessment Triangle provides a rapid visual assessment without requiring equipment.</p>
-  <div class="rise-tabs">
-    <button class="tab-btn active" type="button" data-group="pat-tabs" data-target="pat-appearance">Appearance</button>
-    <button class="tab-btn" type="button" data-group="pat-tabs" data-target="pat-breathing">Work of Breathing</button>
-    <button class="tab-btn" type="button" data-group="pat-tabs" data-target="pat-circulation">Circulation to Skin</button>
-  </div>
-  <div class="tab-content active" data-group="pat-tabs" id="pat-appearance">
-    <div class="panel">
-      <p>Evaluate:</p>
-      <ul>
-        <li>Tone</li>
-        <li>Interactiveness</li>
-        <li>Consolability</li>
-        <li>Gaze</li>
-        <li>Speech or cry</li>
-      </ul>
-      <p>Abnormal appearance is often the earliest indicator of serious illness.</p>
-    </div>
-  </div>
-  <div class="tab-content" data-group="pat-tabs" id="pat-breathing">
-    <div class="panel">
-      <p>Evaluate:</p>
-      <ul>
-        <li>Retractions</li>
-        <li>Nasal flaring</li>
-        <li>Grunting</li>
-        <li>Stridor</li>
-        <li>Wheezing</li>
-      </ul>
-    </div>
-  </div>
-  <div class="tab-content" data-group="pat-tabs" id="pat-circulation">
-    <div class="panel">
-      <p>Evaluate:</p>
-      <ul>
-        <li>Pallor</li>
-        <li>Mottling</li>
-        <li>Cyanosis</li>
-      </ul>
-    </div>
-  </div>
-  <div class="callout">
-    <h3>Clinical Pearl</h3>
-    <p>The Pediatric Assessment Triangle often identifies critical illness before abnormalities appear on monitors.</p>
-  </div>
-</section>
-
-<section class="rise-block">
-  <h2>Recognition of Pediatric Respiratory Failure</h2>
-  <div class="comparison">
-    <div class="panel">
-      <h3>Respiratory Distress</h3>
-      <p>Findings include:</p>
-      <ul>
-        <li>Tachypnea</li>
-        <li>Retractions</li>
-        <li>Nasal flaring</li>
-        <li>Increased work of breathing</li>
-        <li>Normal mental status</li>
-      </ul>
-      <p>The child is compensating.</p>
-    </div>
-    <div class="panel">
-      <h3>Respiratory Failure</h3>
-      <p>Findings include:</p>
-      <ul>
-        <li>Altered mental status</li>
-        <li>Fatigue</li>
-        <li>Cyanosis</li>
-        <li>Poor respiratory effort</li>
-        <li>Rising ETCO₂</li>
-        <li>Decreasing respiratory rate despite worsening illness</li>
-      </ul>
-      <p>The child is no longer compensating.</p>
-    </div>
-  </div>
-  <div class="callout">
-    <h3>Clinical Pearl</h3>
-    <p>A child who becomes quieter during severe respiratory distress may be deteriorating rather than improving.</p>
-  </div>
-</section>
-
-<section class="rise-block alt">
-  <h2>Pediatric Shock</h2>
-  <h3>Overview</h3>
-  <p>Shock represents inadequate tissue perfusion and oxygen delivery.</p>
-  <p>Children may compensate for prolonged periods before experiencing sudden decompensation.</p>
+  <h2>1. Pediatric Physiology — Why Children Are Not Small Adults</h2>
+  <p>Anatomic and physiologic differences in pediatric patients dictate different approaches to airway management, fluid resuscitation, and shock recognition.</p>
   <div class="choice-block">
     <div class="choice-menu">
-      <button class="choice-btn active" type="button" data-choice-group="shock" data-choice-target="shock-hypovolemic">Hypovolemic Shock</button>
-      <button class="choice-btn" type="button" data-choice-group="shock" data-choice-target="shock-septic">Septic Shock</button>
-      <button class="choice-btn" type="button" data-choice-group="shock" data-choice-target="shock-cardiogenic">Cardiogenic Shock</button>
+      <button class="choice-btn active" type="button" data-choice-group="physiology" data-choice-target="airway-differences">Anatomic &amp; Airway Differences</button>
+      <button class="choice-btn" type="button" data-choice-group="physiology" data-choice-target="hemodynamic-mechanics">Cardiovascular &amp; Hemodynamic Mechanics</button>
     </div>
     <div>
-      <div class="choice-panel active panel" id="shock-hypovolemic" data-choice-group="shock">
-        <p>Most common pediatric shock state.</p>
-        <p>Causes include:</p>
+      <div class="choice-panel active panel" id="airway-differences" data-choice-group="physiology">
         <ul>
-          <li>Vomiting</li>
-          <li>Diarrhea</li>
-          <li>Dehydration</li>
-          <li>Hemorrhage</li>
+          <li>Occiput — A prominent occiput can cause neck flexion when supine. Appropriate positioning, including a shoulder roll in smaller children when needed, helps optimize airway alignment.</li>
+          <li>Tongue &amp; Oral Cavity — Larger relative tongue mass increases the risk of upper-airway obstruction with sedation or altered mental status.</li>
+          <li>Laryngeal Anatomy — The pediatric larynx is higher and more anterior than in adults; the subglottic region is an important functional narrowing.</li>
+          <li>Epiglottis — A long, relatively floppy epiglottis may be easier to directly elevate with a straight blade.</li>
+          <li>Metabolic Reserve — Pediatric oxygen consumption is higher and functional residual capacity is lower, predisposing infants and children to rapid desaturation during apnea.</li>
         </ul>
       </div>
-      <div class="choice-panel panel" id="shock-septic" data-choice-group="shock">
-        <p>Common findings:</p>
+      <div class="choice-panel panel" id="hemodynamic-mechanics" data-choice-group="physiology">
         <ul>
-          <li>Fever or hypothermia</li>
-          <li>Tachycardia</li>
-          <li>Delayed capillary refill</li>
-          <li>Altered mental status</li>
-          <li>Poor perfusion</li>
-        </ul>
-        <div class="grid-2">
-          <div class="mini-card">
-            <h4>Early Septic Shock</h4>
-            <ul>
-              <li>Bounding pulses</li>
-              <li>Warm extremities</li>
-              <li>Wide pulse pressure</li>
-            </ul>
-          </div>
-          <div class="mini-card">
-            <h4>Late Septic Shock</h4>
-            <ul>
-              <li>Weak pulses</li>
-              <li>Hypotension</li>
-              <li>Altered mental status</li>
-              <li>Multi-organ dysfunction</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-      <div class="choice-panel panel" id="shock-cardiogenic" data-choice-group="shock">
-        <p>Potential causes:</p>
-        <ul>
-          <li>Congenital heart disease</li>
-          <li>Myocarditis</li>
-          <li>Dysrhythmias</li>
-        </ul>
-        <p>Clinical findings:</p>
-        <ul>
-          <li>Tachycardia</li>
-          <li>Hepatomegaly</li>
-          <li>Pulmonary edema</li>
-          <li>Poor perfusion</li>
+          <li>Stroke Volume — Young children have limited ability to augment stroke volume; heart rate is therefore a major determinant of cardiac output.</li>
+          <li>Cardiac Output — Cardiac Output = Heart Rate × Stroke Volume.</li>
+          <li>Systemic Vascular Resistance — Children may maintain blood pressure through compensatory vasoconstriction despite substantial intravascular volume loss.</li>
         </ul>
       </div>
     </div>
   </div>
-</section>
-
-<section class="rise-block tint">
-  <h2>Compensated versus Decompensated Shock</h2>
-  <div class="comparison">
-    <div class="panel">
-      <h3>Compensated Shock</h3>
-      <p>Findings:</p>
-      <ul>
-        <li>Tachycardia</li>
-        <li>Delayed capillary refill</li>
-        <li>Cool extremities</li>
-        <li>Altered appearance</li>
-        <li>Normal blood pressure</li>
-      </ul>
-    </div>
-    <div class="panel">
-      <h3>Decompensated Shock</h3>
-      <p>Findings:</p>
-      <ul>
-        <li>Hypotension</li>
-        <li>Weak pulses</li>
-        <li>Altered mental status</li>
-        <li>Progressive organ dysfunction</li>
-      </ul>
-    </div>
-  </div>
-  <div class="callout">
-    <h3>Clinical Pearl</h3>
-    <p>Hypotension is a late and ominous finding in pediatric shock.</p>
-  </div>
+  <div class="callout">BOARD PEARL — THE PRE-ARREST BRADYCARDIA: Tachycardia is an early compensatory response to shock and hypoxia. Bradycardia in a sick or hypoxic child is an ominous sign. Prioritize oxygenation and ventilation; if the heart rate remains below 60 beats/min with poor perfusion despite adequate oxygenation and ventilation, begin CPR according to pediatric resuscitation principles.</div>
 </section>
 
 <section class="rise-block">
-  <h2>Neonatal Emergencies</h2>
-  <div class="accordion">
-    <div class="accordion-item">
-      <div class="accordion-header">Neonatal Sepsis</div>
-      <div class="accordion-content">
-        <p>Presentation may be subtle.</p>
-        <p>Common findings include:</p>
-        <ul>
-          <li>Poor feeding</li>
-          <li>Temperature instability</li>
-          <li>Lethargy</li>
-          <li>Respiratory distress</li>
-          <li>Apnea</li>
-        </ul>
-        <div class="callout">
-          <h3>Clinical Pearl</h3>
-          <p>Any ill-appearing neonate should be presumed septic until proven otherwise.</p>
-        </div>
-      </div>
-    </div>
-    <div class="accordion-item">
-      <div class="accordion-header">Critical Congenital Heart Disease</div>
-      <div class="accordion-content">
-        <p>Presentation may include:</p>
-        <ul>
-          <li>Cyanosis</li>
-          <li>Poor feeding</li>
-          <li>Weak femoral pulses</li>
-          <li>Shock-like physiology</li>
-        </ul>
-        <p>May initially mimic sepsis.</p>
-      </div>
-    </div>
+  <h2>2. The Pediatric Assessment Triangle (PAT)</h2>
+  <p>The Pediatric Assessment Triangle is an observational, across-the-room rapid assessment tool that can be performed before touching the child or obtaining vital signs.</p>
+  <h3>Components of the Triangle</h3>
+  <div class="table-wrap">
+    <table class="comparison-table">
+      <thead><tr><th>Component</th><th>What to Assess</th><th>What It Reflects</th></tr></thead>
+      <tbody>
+        <tr><td>Appearance — TICLS</td><td>Tone, Interactiveness, Consolability, Look/Gaze, Speech/Cry</td><td>Central nervous system perfusion and oxygenation</td></tr>
+        <tr><td>Work of Breathing</td><td>Retractions, nasal flaring, head bobbing, grunting, stridor, wheezing</td><td>Upper/lower airway obstruction or parenchymal lung disease</td></tr>
+        <tr><td>Circulation to Skin</td><td>Pallor, mottling, central cyanosis</td><td>Peripheral perfusion and cardiac output</td></tr>
+      </tbody>
+    </table>
   </div>
+  <iframe class="media-frame" src="https://drive.google.com/file/d/1azIw18ARl0J40cYtwBKLqQ6LfPv_R7jb/preview" width="640" height="480"></iframe>
+  <h3>PAT Pattern Recognition</h3>
+  <div class="table-wrap">
+    <table class="comparison-table">
+      <thead><tr><th>Appearance</th><th>Work of Breathing</th><th>Circulation</th><th>Likely Category</th></tr></thead>
+      <tbody>
+        <tr><td>Normal</td><td>Increased</td><td>Normal</td><td>Respiratory distress</td></tr>
+        <tr><td>Abnormal</td><td>Increased</td><td>Normal or abnormal</td><td>Respiratory failure</td></tr>
+        <tr><td>Abnormal</td><td>Normal</td><td>Abnormal</td><td>Shock — compensated or decompensated</td></tr>
+        <tr><td>Abnormal</td><td>Abnormal</td><td>Abnormal</td><td>Cardiopulmonary failure</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <iframe class="media-frame" src="https://drive.google.com/file/d/1Pl_1pBCAz-6zWQvhEGb--taHjyvaFBaj/preview" width="640" height="480"></iframe>
 </section>
 
 <section class="rise-block alt">
-  <h2>Pediatric Airway Management</h2>
-  <div class="rise-tabs">
-    <button class="tab-btn active" type="button" data-group="airway-tabs" data-target="airway-indications">Indications for Intubation</button>
-    <button class="tab-btn" type="button" data-group="airway-tabs" data-target="airway-preparation">Preparation</button>
-    <button class="tab-btn" type="button" data-group="airway-tabs" data-target="airway-confirmation">Confirmation of Placement</button>
+  <h2>3. Respiratory Distress vs. Respiratory Failure</h2>
+  <p>Respiratory failure is a major pathway to pediatric cardiac arrest. Recognizing the transition from compensated distress to decompensated failure is critical.</p>
+  <div class="table-wrap">
+    <table class="comparison-table">
+      <thead><tr><th>Feature</th><th>Respiratory Distress — Compensated</th><th>Respiratory Failure — Decompensated</th></tr></thead>
+      <tbody>
+        <tr><td>Mental Status</td><td>Anxious, irritable, often consolable</td><td>Lethargic, somnolent, obtunded, difficult to console</td></tr>
+        <tr><td>Respiratory Rate</td><td>Tachypneic for age</td><td>Bradypnea, irregular respirations, or apnea</td></tr>
+        <tr><td>Work of Breathing</td><td>Prominent retractions, nasal flaring, tachypnea</td><td>Decreasing effort from exhaustion; head bobbing or grunting may be present</td></tr>
+        <tr><td>Auscultation</td><td>Stridor, wheezing, or rales with preserved air movement</td><td>Markedly diminished air movement or a 'silent chest'</td></tr>
+        <tr><td>ETCO₂</td><td>May be normal or low with hyperventilation</td><td>May rise with severe hypoventilation</td></tr>
+      </tbody>
+    </table>
   </div>
-  <div class="tab-content active" data-group="airway-tabs" id="airway-indications">
-    <div class="panel">
-      <ul>
-        <li>Respiratory failure</li>
-        <li>Airway protection</li>
-        <li>Severe neurologic impairment</li>
-        <li>Refractory hypoxemia</li>
-      </ul>
-    </div>
-  </div>
-  <div class="tab-content" data-group="airway-tabs" id="airway-preparation">
-    <div class="panel">
-      <p>Always prepare:</p>
-      <ul>
-        <li>Age-appropriate equipment</li>
-        <li>Backup airway devices</li>
-        <li>Bag-valve-mask</li>
-        <li>Suction</li>
-        <li>Difficult airway plan</li>
-      </ul>
-    </div>
-  </div>
-  <div class="tab-content" data-group="airway-tabs" id="airway-confirmation">
-    <div class="panel">
-      <p>Reliable confirmation includes:</p>
-      <ul>
-        <li>Continuous waveform capnography</li>
-        <li>Bilateral breath sounds</li>
-        <li>Symmetric chest rise</li>
-        <li>Improvement in oxygenation</li>
-      </ul>
-      <div class="callout">
-        <h3>Clinical Pearl</h3>
-        <p>Continuous waveform capnography remains the preferred method for confirming endotracheal tube placement.</p>
-      </div>
-    </div>
-  </div>
+  <div class="callout">CLINICAL PEARL — THE QUIET CHILD PARADOX: A child with severe asthma or upper-airway disease who becomes quieter while oxygenation and overall physiology fail to improve may be developing respiratory muscle fatigue. Reduced work of breathing can represent failure—not recovery.</div>
 </section>
 
 <section class="rise-block tint">
-  <h2>Pediatric Vascular Access</h2>
-  <div class="comparison">
-    <div class="panel">
-      <h3>Peripheral Intravenous Access</h3>
-      <p>Preferred when rapidly obtainable.</p>
-    </div>
-    <div class="panel">
-      <h3>Intraosseous Access</h3>
-      <p>Indications include:</p>
-      <ul>
-        <li>Cardiac arrest</li>
-        <li>Shock</li>
-        <li>Failed IV attempts</li>
-        <li>Time-sensitive resuscitation</li>
-      </ul>
-    </div>
+  <h2>4. Pediatric Shock States — Staging and Classification</h2>
+  <p>Pediatric shock is commonly described as compensated or decompensated. Hypotension is a late finding and should not be required before recognizing inadequate perfusion.</p>
+  <h3>Age-Specific Minimum Systolic Blood Pressure</h3>
+  <div class="table-wrap">
+    <table class="comparison-table">
+      <thead><tr><th>Age</th><th>Hypotension Threshold</th></tr></thead>
+      <tbody>
+        <tr><td>Term neonate, 0–28 days</td><td>Less than 60 mm Hg</td></tr>
+        <tr><td>Infant, 1–12 months</td><td>Less than 70 mm Hg</td></tr>
+        <tr><td>Child, 1–10 years</td><td>Less than 70 + (2 × age in years) mm Hg</td></tr>
+        <tr><td>Child, over 10 years</td><td>Less than 90 mm Hg</td></tr>
+      </tbody>
+    </table>
   </div>
-  <div class="callout">
-    <h3>Clinical Pearl</h3>
-    <p>Delayed vascular access delays resuscitation.</p>
+  <h3>Shock Etiology Matrix</h3>
+  <div class="table-wrap">
+    <table class="comparison-table">
+      <thead><tr><th>Shock Type</th><th>Common Etiologies</th><th>High-Yield Findings</th></tr></thead>
+      <tbody>
+        <tr><td>Hypovolemic</td><td>Gastroenteritis, hemorrhage, burns, third-spacing</td><td>Dry mucosa, sunken fontanelle, absent tears, poor perfusion; lungs often clear</td></tr>
+        <tr><td>Septic</td><td>Systemic infection</td><td>Warm shock may show bounding pulses/wide pulse pressure; cold shock may show weak pulses, mottling, delayed capillary refill</td></tr>
+        <tr><td>Cardiogenic</td><td>Myocarditis, congenital heart disease, dysrhythmias</td><td>Hepatomegaly, pulmonary rales, possible cardiomegaly; excessive fluid can worsen congestion</td></tr>
+        <tr><td>Distributive</td><td>Anaphylaxis, neurogenic causes</td><td>Vasodilation; urticaria/angioedema in anaphylaxis; warm dry skin and relative bradycardia may occur with neurogenic shock</td></tr>
+      </tbody>
+    </table>
   </div>
+  <iframe class="media-frame" src="https://drive.google.com/file/d/1kK10Efd22iptn_e8fRYFDWAKelB4RdRj/preview" width="640" height="480"></iframe>
 </section>
 
 <section class="rise-block">
-  <h2>Pediatric Resuscitation Priorities</h2>
-  <div class="card-sequence">
-    <div class="sequence-card"><div class="sequence-date">1. Airway</div></div>
-    <div class="sequence-card"><div class="sequence-date">2. Breathing</div></div>
-    <div class="sequence-card"><div class="sequence-date">3. Circulation</div></div>
-    <div class="sequence-card"><div class="sequence-date">4. Glucose</div></div>
-    <div class="sequence-card"><div class="sequence-date">5. Temperature</div></div>
-    <div class="sequence-card"><div class="sequence-date">6. Reassessment</div></div>
+  <h2>5. High-Acuity Neonatal Emergencies</h2>
+  <p>A critically ill neonate with shock, cyanosis, or respiratory distress requires rapid consideration of infectious, pulmonary, metabolic, and congenital cardiac causes. Ductal-dependent congenital heart disease is particularly important when deterioration occurs as the ductus arteriosus closes.</p>
+  <div class="table-wrap">
+    <table class="comparison-table">
+      <thead><tr><th>Feature</th><th>Neonatal Sepsis</th><th>Ductal-Dependent Cardiac Lesion</th></tr></thead>
+      <tbody>
+        <tr><td>Pathophysiology</td><td>Systemic infection</td><td>Systemic or pulmonary blood flow depends on a patent ductus arteriosus</td></tr>
+        <tr><td>Clinical Pattern</td><td>Temperature instability, poor feeding, lethargy, respiratory distress, shock</td><td>Cyanosis, shock, weak pulses, differential perfusion, deterioration during first days/weeks of life</td></tr>
+        <tr><td>Immediate Priorities</td><td>Resuscitation, cultures when feasible without delaying care, empiric antimicrobial therapy</td><td>Resuscitation, urgent cardiology/neonatal consultation, prostaglandin E1 when ductal-dependent lesion is suspected</td></tr>
+        <tr><td>Important Caveat</td><td>Presentation may be nonspecific</td><td>Prostaglandin E1 may cause apnea; airway support must be immediately available</td></tr>
+      </tbody>
+    </table>
   </div>
+  <div class="callout">CRITICAL ACTION — PROSTAGLANDIN E1: When a ductal-dependent lesion is strongly suspected in a critically ill neonate, prostaglandin E1 may be lifesaving while definitive diagnosis and transfer are arranged. Be prepared for apnea and assisted ventilation.</div>
+  <iframe class="media-frame" src="https://drive.google.com/file/d/1xAULdovXpge6WWUx4_5fxen2P5Wl2zhR/preview" width="640" height="480"></iframe>
 </section>
 
 <section class="rise-block alt">
-  <h2>Continuous Reassessment</h2>
-  <p>Following every intervention evaluate:</p>
-  <div class="grid-4">
-    <div class="mini-card"><p>Mental status</p></div>
-    <div class="mini-card"><p>Respiratory effort</p></div>
-    <div class="mini-card"><p>Heart rate</p></div>
-    <div class="mini-card"><p>Blood pressure</p></div>
-    <div class="mini-card"><p>Oxygen saturation</p></div>
-    <div class="mini-card"><p>Capillary refill</p></div>
-    <div class="mini-card"><p>Response to treatment</p></div>
+  <h2>6. Pediatric Airway &amp; Intubation Mechanics</h2>
+  <h3>Equipment Sizing Reference</h3>
+  <div class="table-wrap">
+    <table class="comparison-table">
+      <thead><tr><th>Item</th><th>Common Estimate</th></tr></thead>
+      <tbody>
+        <tr><td>Uncuffed ETT size</td><td>(Age in years ÷ 4) + 4</td></tr>
+        <tr><td>Cuffed ETT size</td><td>(Age in years ÷ 4) + 3.5</td></tr>
+        <tr><td>Approximate tube depth</td><td>Internal diameter × 3, with clinical confirmation required</td></tr>
+      </tbody>
+    </table>
   </div>
-  <div class="callout">
-    <h3>Key Principle</h3>
-    <p>Successful resuscitation is measured by improvement in physiology, not simply completion of interventions.</p>
+  <h3>Pediatric RSI Principles</h3>
+  <div class="grid-3">
+    <div class="mini-card"><p>Preoxygenate aggressively and anticipate rapid desaturation.</p></div>
+    <div class="mini-card"><p>Optimize positioning and hemodynamics before induction whenever possible.</p></div>
+    <div class="mini-card"><p>Select induction and neuromuscular-blocking agents based on the child's physiology, comorbidities, and anticipated complications.</p></div>
+    <div class="mini-card"><p>Ketamine is commonly useful when bronchodilation or preservation of sympathetic tone is desirable.</p></div>
+    <div class="mini-card"><p>Rocuronium provides reliable nondepolarizing neuromuscular blockade for RSI.</p></div>
+    <div class="mini-card"><p>Succinylcholine requires attention to contraindications such as clinically significant hyperkalemia risk, neuromuscular disease, and certain burn/injury states.</p></div>
+    <div class="mini-card"><p>Confirm placement with continuous waveform capnography and reassess ventilation, oxygenation, hemodynamics, sedation, and tube depth immediately after intubation.</p></div>
   </div>
+  <div class="callout">AIRWAY PEARL: Children desaturate quickly. Airway planning should include preoxygenation, positioning, primary and backup devices, suction, rescue ventilation, and a plan for physiologic deterioration.</div>
+  <iframe class="media-frame" src="https://drive.google.com/file/d/1O7PFloJR-_3bktfL0NL5iqKAouboICSA/preview" width="640" height="480"></iframe>
 </section>
 
 <section class="rise-block tint">
-  <h2>Key Takeaways</h2>
-  <p>Students should understand:</p>
+  <h2>7. Emergency Vascular Access in Pediatrics</h2>
+  <p>During pediatric resuscitation, vascular access should facilitate treatment rather than delay it. In a child with profound shock or cardiac arrest, rapidly transition to intraosseous access when peripheral IV access cannot be promptly established.</p>
+  <h3>Intraosseous Access</h3>
+  <div class="table-wrap">
+    <table class="comparison-table">
+      <thead><tr><th>Element</th><th>High-Yield Consideration</th></tr></thead>
+      <tbody>
+        <tr><td>Common sites</td><td>Proximal tibia; distal femur in smaller children; proximal humerus in appropriately sized older children</td></tr>
+        <tr><td>Use</td><td>Cardiac arrest, profound shock, or other time-critical situations when IV access is delayed</td></tr>
+        <tr><td>Avoid</td><td>Fracture in the target bone, overlying infection, certain bone disorders, or a recent failed IO attempt in the same bone</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="callout">ACCESS PEARL: Do not allow repeated peripheral IV attempts to delay medications, blood products, or other life-saving resuscitation.</div>
+</section>
+
+<section class="rise-block">
+  <h2>8. Resuscitation Priorities &amp; Post-Resuscitation Care</h2>
+  <h3>Fluid and Blood Resuscitation</h3>
+  <div class="table-wrap">
+    <table class="comparison-table">
+      <thead><tr><th>Scenario</th><th>Common Initial Approach</th><th>Reassessment</th></tr></thead>
+      <tbody>
+        <tr><td>Hypovolemic/Distributive Shock</td><td>Isotonic crystalloid in weight-based aliquots</td><td>Reassess heart rate, perfusion, mental status, lung findings, blood pressure, and urine output</td></tr>
+        <tr><td>Possible Cardiogenic Shock</td><td>Smaller cautious aliquots</td><td>Watch closely for worsening rales, hepatomegaly, or respiratory distress</td></tr>
+        <tr><td>Hemorrhagic Shock</td><td>Early blood products when indicated</td><td>Reassess perfusion, bleeding control, temperature, calcium, and response to transfusion</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3>Epinephrine — Avoid Concentration Errors</h3>
+  <div class="table-wrap">
+    <table class="comparison-table">
+      <thead><tr><th>Indication</th><th>Route</th><th>Teaching Point</th></tr></thead>
+      <tbody>
+        <tr><td>Cardiac arrest</td><td>IV/IO</td><td>Use weight-based pediatric arrest dosing and repeat per the active resuscitation algorithm.</td></tr>
+        <tr><td>Anaphylaxis</td><td>IM, anterolateral thigh</td><td>Use weight-based IM dosing; do not confuse the IM concentration with the IV/IO cardiac-arrest preparation.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="callout">MEDICATION SAFETY: Pediatric resuscitation is especially vulnerable to weight, concentration, and decimal errors. State the child's weight, drug concentration, dose, and route aloud during high-acuity medication administration.</div>
+</section>
+
+<section class="rise-block alt">
+  <h2>Integrated Clinical Reassessment</h2>
+  <div class="table-wrap">
+    <table class="comparison-table">
+      <thead><tr><th>Domain</th><th>Reassessment Question</th></tr></thead>
+      <tbody>
+        <tr><td>Appearance</td><td>Is the child's interaction, tone, cry, or mental status improving?</td></tr>
+        <tr><td>Breathing</td><td>Is work of breathing decreasing because the child is improving—or because the child is tiring?</td></tr>
+        <tr><td>Circulation</td><td>Are pulses, capillary refill, skin findings, blood pressure, and mental status improving?</td></tr>
+        <tr><td>Airway</td><td>Is oxygenation and ventilation adequate? Is the airway still maintainable?</td></tr>
+        <tr><td>Access/Medications</td><td>Has treatment reached the patient effectively and at the correct weight-based dose?</td></tr>
+        <tr><td>Disposition</td><td>Does this child require PICU/NICU care, specialty consultation, or transfer to a pediatric-capable center?</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="callout">Recognize → Intervene → Reassess → Identify Deterioration → Escalate / Modify Treatment → Reassess</div>
+</section>
+
+<section class="rise-block tint">
+  <h2>Week 4 Take-Home Points</h2>
   <ul class="circle-list">
-    <li><div class="circle-num">1</div><span>Pediatric Assessment Triangle</span></li>
-    <li><div class="circle-num">2</div><span>Recognition of respiratory distress versus respiratory failure</span></li>
-    <li><div class="circle-num">3</div><span>Recognition of compensated versus decompensated shock</span></li>
-    <li><div class="circle-num">4</div><span>Pediatric septic shock management</span></li>
-    <li><div class="circle-num">5</div><span>Neonatal sepsis evaluation</span></li>
-    <li><div class="circle-num">6</div><span>Pediatric airway management principles</span></li>
-    <li><div class="circle-num">7</div><span>Intraosseous access indications</span></li>
-    <li><div class="circle-num">8</div><span>Continuous reassessment during pediatric resuscitation</span></li>
+    <li><div class="circle-num">1</div><span>Children can maintain blood pressure until late in shock; recognize poor perfusion before hypotension appears.</span></li>
+    <li><div class="circle-num">2</div><span>Use the Pediatric Assessment Triangle to rapidly identify the sick child.</span></li>
+    <li><div class="circle-num">3</div><span>Respiratory distress can progress to respiratory failure and then cardiac arrest.</span></li>
+    <li><div class="circle-num">4</div><span>Bradycardia in a hypoxic, poorly perfused child is a pre-arrest finding that demands immediate oxygenation and ventilation.</span></li>
+    <li><div class="circle-num">5</div><span>Critically ill neonates require consideration of both sepsis and ductal-dependent congenital heart disease.</span></li>
+    <li><div class="circle-num">6</div><span>Anticipate rapid desaturation during pediatric airway management.</span></li>
+    <li><div class="circle-num">7</div><span>Do not let difficult IV access delay resuscitation; use IO access when appropriate.</span></li>
+    <li><div class="circle-num">8</div><span>Weight-based medication dosing and concentration verification are core pediatric safety practices.</span></li>
+    <li><div class="circle-num">9</div><span>Every intervention must be followed by reassessment of physiology and trajectory.</span></li>
   </ul>
 </section>
 
@@ -507,12 +357,6 @@ document.getElementById('coverBegin').addEventListener('click', () => {
 document.querySelectorAll('.accordion-header').forEach(header => {
   header.addEventListener('click', () => {
     header.parentElement.classList.toggle('open');
-  });
-});
-
-document.querySelectorAll('.reveal-btn').forEach(button => {
-  button.addEventListener('click', () => {
-    button.parentElement.classList.toggle('open');
   });
 });
 
